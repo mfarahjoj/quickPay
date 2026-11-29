@@ -679,7 +679,6 @@
   "transactions.refund.refundedOf": "{{refunded}} من {{total}}",
   "settings.section.help": "المساعدة",
   "settings.supportPage": "المساعدة والدعم",
-  "settings.emailSupport": "راسل support@zapppay.so",
   "payout.hintHours": "يُخصم المبلغ من رصيدك الآن ويصل إليك خلال {{hours}} ساعة. سترى مرجع التحويل هنا بمجرد إرساله.",
   "payout.autoLink": "صرف يومي تلقائي",
   "payout.statementLink": "تنزيل كشف حساب",

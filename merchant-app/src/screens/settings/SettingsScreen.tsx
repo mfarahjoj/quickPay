@@ -188,10 +188,6 @@ export default function SettingsScreen() {
           label={t('settings.supportPage')}
           onPress={() => Linking.openURL('https://zapppay.web.app/support').catch(() => {})}
         />
-        <TappableRow
-          label={t('settings.emailSupport')}
-          onPress={() => Linking.openURL('mailto:support@zapppay.so').catch(() => {})}
-        />
       </GlassCard>
 
       {/* App */}

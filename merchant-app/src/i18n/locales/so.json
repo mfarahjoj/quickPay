@@ -679,7 +679,6 @@
   "transactions.refund.refundedOf": "{{refunded}} ka mid ah {{total}}",
   "settings.section.help": "CAAWIMAAD",
   "settings.supportPage": "Caawimaad iyo taageero",
-  "settings.emailSupport": "Iimayl u dir support@zapppay.so",
   "payout.hintHours": "Lacagtu hadda ayay ka baxaysaa haraagaaga, waxayna ku soo gaari doontaa {{hours}} saacadood gudahood. Tixraaca wareejinta halkan ayaad ku arki doontaa marka la diro.",
   "payout.autoLink": "Lacag-siin maalinle ah oo toos ah",
   "payout.statementLink": "Soo deji warbixin",

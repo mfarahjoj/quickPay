@@ -679,7 +679,6 @@
   "transactions.refund.refundedOf": "{{refunded}} of {{total}}",
   "settings.section.help": "HELP",
   "settings.supportPage": "Help & support",
-  "settings.emailSupport": "Email support@zapppay.so",
   "payout.hintHours": "The amount leaves your balance now and should reach you within {{hours}} hours. You'll see the transfer reference here once it's sent.",
   "payout.autoLink": "Automatic daily payouts",
   "payout.statementLink": "Download a statement",

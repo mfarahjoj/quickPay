@@ -122,14 +122,6 @@ export default function AboutScreen({ navigation }: Props) {
             <Text style={styles.menuText}>{t('profile.about.helpSupport')}</Text>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.menuItem}
-            onPress={() => openLink('mailto:support@zapppay.so')}
-          >
-            <Text style={styles.menuText}>{t('profile.about.emailSupport')}</Text>
-            <Text style={styles.menuArrow}>›</Text>
-          </TouchableOpacity>
         </View>
 
         <View style={styles.dangerZone}>
