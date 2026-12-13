@@ -28,6 +28,7 @@ import {
   revokeMyApiKey,
 } from '../../services/apiKeys.service';
 import { useExitGuard } from '../../hooks/useExitGuard';
+import { useSecureScreen } from '../../hooks/useSecureScreen';
 import { callableErrorKey, isWrongPin, pinActionErrorKey } from '../../utils/errors';
 import { makeStyles, useColors } from '../../theme';
 
@@ -65,6 +66,8 @@ export default function DevelopersScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [revoking, setRevoking] = useState<string | null>(null);
   const [created, setCreated] = useState<(ApiKeyRow & { apiKey: string }) | null>(null);
+  // A new key is shown once, in full: keep it out of screenshots and recordings.
+  useSecureScreen(created !== null);
   const [liveAccess, setLiveAccess] = useState<LiveAccess | null>(null);
   const [purpose, setPurpose] = useState('');
   const [requesting, setRequesting] = useState(false);

@@ -9,6 +9,7 @@ import {
   Platform,
 } from 'react-native';
 import { typography, spacing, borderRadius, makeStyles } from '../../theme';
+import { useSecureScreen } from '../../hooks/useSecureScreen';
 
 const CODE_LENGTH = 6;
 
@@ -32,6 +33,8 @@ export function CodeInput({
   autoFocus = true,
   otpMode = false,
 }: CodeInputProps) {
+  // PINs and one-time codes stay out of screenshots and recordings.
+  useSecureScreen();
   const styles = useStyles();
   const { t } = useTranslation();
   const inputRefs = useRef<Array<TextInput | null>>([]);

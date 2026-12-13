@@ -131,6 +131,7 @@ Already done well:
 12. Record acceptance of the terms and privacy policy, with version and time (B4). New versions are re-prompted.
 13. Change phone number (B5): new number by SMS, plus the PIN, plus the old number if it's still reachable or the verified ID. The money moves with the account; a 7-day pause on sending follows.
 14. Protect PIN, code and balance screens from screenshots (B6), and add a device-integrity check that raises a risk signal rather than blocking (B7).
+    - *2026-12-13, narrowed on Android:* `FLAG_SECURE` on the whole window made every capture black, and Google Play rejected the merchant app (versionCode 3) as one that "does not open or load". Now it is set only while a PIN pad, a one-time-code input or a new API key is on screen (`useSecureScreen`, `SecureWindow.kt`). The app-switcher preview is still hidden on every screen. Balances can be screenshotted, as on iOS, where only the app-switcher snapshot is covered.
 15. Console checklist (B8, B9): SMS region policy, App Check for Auth, SMS quota alerts, and the token-creator IAM grant.
 
 ## 4. Decisions for you

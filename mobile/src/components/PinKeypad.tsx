@@ -9,6 +9,7 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import { typography, spacing, makeStyles } from '../theme';
+import { useSecureScreen } from '../hooks/useSecureScreen';
 import { triggerHaptic } from '../services/haptics.service';
 import { Springs } from '../constants/springs';
 
@@ -104,6 +105,8 @@ interface PinKeypadProps {
 }
 
 export function PinKeypad({ value, onChange, onComplete, title, subtitle, error }: PinKeypadProps) {
+  // PINs and one-time codes stay out of screenshots and recordings.
+  useSecureScreen();
   const styles = useStyles();
   const shakeX = useSharedValue(0);
   const errorGlow = useSharedValue(0);
