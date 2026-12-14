@@ -131,7 +131,19 @@ export class IncorrectPinError extends Error {
 }
 
 /**
- * Validate user PIN
+ * A callable error's code. React Native Firebase gives it bare
+ * ('resource-exhausted'), not the web SDK's 'functions/resource-exhausted';
+ * either is accepted.
+ */
+function callableCode(error: any): string {
+  return typeof error?.code === 'string' ? error.code.replace(/^functions\//, '') : '';
+}
+
+/**
+ * Check the PIN. False only when the server checked it and it is wrong.
+ * Throws PinLockoutError while locked, and an error saying the PIN couldn't
+ * be checked for anything else (App Check, network, server): calling those a
+ * wrong PIN told Play's reviewer that a right PIN was wrong.
  */
 export async function validatePin(pin: string): Promise<boolean> {
   try {
@@ -139,13 +151,13 @@ export async function validatePin(pin: string): Promise<boolean> {
     const result = await validatePinFunction({ pin });
 
     const data = result.data as { data?: { valid: boolean } };
-    return data.data?.valid || false;
+    return data.data?.valid === true;
   } catch (error: any) {
-    if (error?.code === 'functions/resource-exhausted') {
+    if (callableCode(error) === 'resource-exhausted') {
       throw new PinLockoutError(error.message, error?.details?.secondsLeft, error?.details?.hardLocked === true);
     }
     logger.error('Validate PIN error:', error);
-    return false;
+    throw new Error(i18n.t('auth.appLock.verifyError'));
   }
 }
 
@@ -339,18 +351,21 @@ export async function loginWithPin(pin: string): Promise<void> {
   } catch (error: any) {
     if (error instanceof DeviceNotTrustedError) throw error;
 
-    if (error?.code === 'functions/resource-exhausted') {
+    const code = callableCode(error);
+    if (code === 'resource-exhausted') {
       throw new PinLockoutError(error.message, error?.details?.secondsLeft, error?.details?.hardLocked === true);
     }
     // The server can't tell us apart from an unknown device on purpose, so a
     // rejection here means: stop trusting this credential, use SMS instead.
-    if (error?.code === 'functions/permission-denied') {
+    if (code === 'permission-denied') {
       await clearDeviceCredential();
       throw new DeviceNotTrustedError(
         'This device is no longer recognised. Sign in with a code instead.'
       );
     }
-    if (error?.code === 'functions/unauthenticated') {
+    // An App Check rejection is unauthenticated too ("Unauthenticated"); only
+    // the server's own answer is a wrong PIN.
+    if (code === 'unauthenticated' && /incorrect pin/i.test(error?.message ?? '')) {
       throw new IncorrectPinError('Incorrect PIN.');
     }
     logger.error('PIN login error:', error);
